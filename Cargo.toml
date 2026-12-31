@@ -1,0 +1,32 @@
+[package]
+name = "willbooster-tree-sitter-dunlin"
+version = "0.1.0"
+edition = "2024"
+description = "Tree-sitter grammar for Dunlin contracts and state machines"
+license = "Apache-2.0"
+repository = "https://github.com/WillBooster/tree-sitter-dunlin"
+categories = ["parsing", "parser-implementations"]
+keywords = ["dunlin", "tree-sitter"]
+build = "bindings/rust/build.rs"
+include = [
+    "/bindings/rust/*.rs",
+    "/src/**",
+    "/grammar.js",
+    "/tree-sitter.json",
+    "/LICENSE",
+    "/LICENSE.tree-sitter",
+    "/README.md",
+]
+
+[lib]
+name = "tree_sitter_dunlin"
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1.9"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = { package = "willbooster-tree-sitter", version = "=63.0.0" }

@@ -1,0 +1,262 @@
+========================
+Field access and method calls bind before unary operators
+========================
+
+fn valid() -> Bool {
+  !lookup().value.isEmpty() || -x * 2 + 3 - 4 < 0 == ok && more
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier))
+    body: (block
+      value: (binary_expression
+        left: (unary_expression
+          operand: (call_expression
+            receiver: (field_expression
+              value: (call_expression
+                function: (identifier)
+                arguments: (arguments))
+              field: (identifier))
+            function: (identifier)
+            arguments: (arguments)))
+        right: (binary_expression
+          left: (binary_expression
+            left: (binary_expression
+              left: (binary_expression
+                left: (binary_expression
+                  left: (binary_expression
+                    left: (unary_expression
+                      operand: (identifier))
+                    right: (integer))
+                  right: (integer))
+                right: (integer))
+              right: (integer))
+            right: (identifier))
+          right: (identifier))))))
+
+========================
+Parentheses and repeated subtraction
+========================
+
+fn difference() -> Int { (8 - 2 - 1) * --n }
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier))
+    body: (block
+      value: (binary_expression
+        left: (parenthesized_expression
+          (binary_expression
+            left: (binary_expression
+              left: (integer)
+              right: (integer))
+            right: (integer)))
+        right: (unary_expression
+          operand: (unary_expression
+            operand: (identifier)))))))
+
+========================
+Distinguish records from branch blocks
+========================
+
+fn pick() -> Flag {
+  if ready /* tested */ { let v = Flag {}; v }
+  else if Flag { enabled: true }.enabled { Flag { ..old, } }
+  else { Flag { enabled: false, ..old } }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier))
+    body: (block
+      value: (if_expression
+        condition: (identifier)
+        (block_comment)
+        consequence: (block
+          (let_binding
+            name: (identifier)
+            value: (record_expression
+              type: (identifier)))
+          value: (identifier))
+        alternative: (if_expression
+          condition: (field_expression
+            value: (record_expression
+              type: (identifier)
+              (field_initializer
+                name: (identifier)
+                value: (boolean)))
+            field: (identifier))
+          consequence: (block
+            value: (record_expression
+              type: (identifier)
+              base: (identifier)))
+          alternative: (block
+            value: (record_expression
+              type: (identifier)
+              (field_initializer
+                name: (identifier)
+                value: (boolean))
+              base: (identifier))))))))
+
+========================
+Record in match subject and qualified alternatives
+========================
+
+fn read() -> Nat {
+  match Packet { data: data, } {
+    Packet::Item(n, _,) => { let inc = n + 1; inc },
+    Packet::Stop => 0,
+    _ => match load() { Some(v) => v, None => 0 },
+  }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier))
+    body: (block
+      value: (match_expression
+        value: (record_expression
+          type: (identifier)
+          (field_initializer
+            name: (identifier)
+            value: (identifier)))
+        (match_arm
+          pattern: (pattern
+            tag: (qualified_identifier
+              scope: (identifier)
+              name: (identifier))
+            binding: (identifier)
+            binding: (identifier))
+          value: (block
+            (let_binding
+              name: (identifier)
+              value: (binary_expression
+                left: (identifier)
+                right: (integer)))
+            value: (identifier)))
+        (match_arm
+          pattern: (pattern
+            tag: (qualified_identifier
+              scope: (identifier)
+              name: (identifier)))
+          value: (integer))
+        (match_arm
+          pattern: (pattern
+            tag: (identifier))
+          value: (match_expression
+            value: (call_expression
+              function: (identifier)
+              arguments: (arguments))
+            (match_arm
+              pattern: (pattern
+                tag: (identifier)
+                binding: (identifier))
+              value: (identifier))
+            (match_arm
+              pattern: (pattern
+                tag: (identifier))
+              value: (integer))))))))
+
+========================
+Contextual words in declarations, tag patterns and field names
+========================
+
+fn fn(pub: match) -> next {
+  let requires = pub.true.if(matchable);
+  match requires {
+    if::match(let, next) => next,
+    _ => type::false([]),
+  }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters
+      (field
+        name: (identifier)
+        type: (type
+          name: (identifier))))
+    return_type: (type
+      name: (identifier))
+    body: (block
+      (let_binding
+        name: (identifier)
+        value: (call_expression
+          receiver: (field_expression
+            value: (identifier)
+            field: (identifier))
+          function: (identifier)
+          arguments: (arguments
+            (identifier))))
+      value: (match_expression
+        value: (identifier)
+        (match_arm
+          pattern: (pattern
+            tag: (qualified_identifier
+              scope: (identifier)
+              name: (identifier))
+            binding: (identifier)
+            binding: (identifier))
+          value: (identifier))
+        (match_arm
+          pattern: (pattern
+            tag: (identifier))
+          value: (call_expression
+            function: (qualified_identifier
+              scope: (identifier)
+              name: (identifier))
+            arguments: (arguments
+              (list_expression))))))))
+
+========================
+Qualified empty record as subject
+========================
+
+fn check() -> Bool {
+  match Foo::Bar {} { Foo::Bar() => true }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier))
+    body: (block
+      value: (match_expression
+        value: (record_expression
+          type: (qualified_identifier
+            scope: (identifier)
+            name: (identifier)))
+        (match_arm
+          pattern: (pattern
+            tag: (qualified_identifier
+              scope: (identifier)
+              name: (identifier)))
+          value: (boolean))))))

@@ -1,0 +1,24 @@
+{
+  "name": "@willbooster/tree-sitter-dunlin",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for Dunlin contracts and state machines",
+  "repository": "github:WillBooster/tree-sitter-dunlin",
+  "license": "Apache-2.0",
+  "keywords": ["dunlin", "tree-sitter", "parsing"],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "tree-sitter-dunlin.wasm",
+    "src/node-types.json",
+    "LICENSE.tree-sitter"
+  ],
+  "scripts": {
+    "generate": "script/tree-sitter generate",
+    "build": "npm run generate && script/tree-sitter build --wasm",
+    "test": "script/tree-sitter test --rebuild && node --test test/*.test.mjs && cargo test --locked",
+    "verify": "npm run build && npm test && script/tree-sitter fuzz --iterations 50"
+  },
+  "devDependencies": {
+    "@willbooster/web-tree-sitter": "63.0.0"
+  }
+}
