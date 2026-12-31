@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dunlin",
+      "camelcase": "Dunlin",
+      "scope": "source.dunlin",
+      "path": ".",
+      "file-types": ["dunlin"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "Tree-sitter grammar for Dunlin contracts and state machines",
+    "authors": [{ "name": "WillBooster Inc." }],
+    "links": { "repository": "https://github.com/WillBooster/tree-sitter-dunlin" }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}

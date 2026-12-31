@@ -1,0 +1,142 @@
+========================
+Missing initial value
+:error
+========================
+
+machine A { state { n: Nat } }
+
+---
+
+(ERROR)
+
+========================
+State must precede members
+:error
+========================
+
+machine A { view v() -> Nat { 0 } state {} }
+
+---
+
+(ERROR)
+
+========================
+An action must end with next
+:error
+========================
+
+machine A { state {} action go() { requires true; } }
+
+---
+
+(ERROR)
+
+========================
+Members after terminal cannot include a second terminal
+:error
+========================
+
+machine A { state {} terminal { true } invariant ok { true } terminal { false } }
+
+---
+
+(ERROR)
+
+========================
+Missing semicolon on a guard
+:error
+========================
+
+machine A { state {} action go() { requires true next {} } }
+
+---
+
+(ERROR)
+
+========================
+Preconditions must precede postconditions
+:error
+========================
+
+fn f() -> Nat ensures true; requires true; { 0 }
+
+---
+
+(ERROR)
+
+========================
+A binding cannot end a block
+:error
+========================
+
+fn f() -> Nat { let x = 1; }
+
+---
+
+(ERROR)
+
+========================
+Empty type arguments
+:error
+========================
+
+fn f() -> List<> { [] }
+
+---
+
+(ERROR)
+
+========================
+Empty match arms
+:error
+========================
+
+fn f() -> Nat { match (val) {} }
+
+---
+
+(ERROR)
+
+========================
+Record spread must be last
+:error
+========================
+
+fn f() -> Box { Box { ..old, x: 0 } }
+
+---
+
+(ERROR)
+
+========================
+No trailing semicolon on final expression
+:error
+========================
+
+fn f() -> Nat { 0; }
+
+---
+
+(ERROR)
+
+========================
+Malformed escape
+:error
+========================
+
+fn f() -> String { "\u123G" }
+
+---
+
+(ERROR)
+
+========================
+Unterminated block comment
+:error
+========================
+
+fn f() -> Nat { 1 } /*
+
+---
+
+(ERROR)

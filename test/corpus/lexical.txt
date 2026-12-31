@@ -1,0 +1,66 @@
+========================
+Comments and Unicode strings with JSON escapes
+========================
+
+// /* ignored
+fn escape() -> List<String> {
+  /**/ ["", "🪶", "\"\\\/\b\f\n\r\t\u0000", "/* text */",] /* a /* b **/
+}
+
+---
+
+(source_file
+  (line_comment)
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters)
+    return_type: (type
+      name: (identifier)
+      (type
+        name: (identifier)))
+    body: (block
+      (block_comment)
+      value: (list_expression
+        (string)
+        (string)
+        (string)
+        (string))
+      (block_comment))))
+
+========================
+Identifier boundaries and leading zeros
+========================
+
+fn iffy(true1: Nat, _0: Nat) -> Nat {
+  let letter = 0009;
+  if true1>=_0 { letter } else { _0 }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters
+      (field
+        name: (identifier)
+        type: (type
+          name: (identifier)))
+      (field
+        name: (identifier)
+        type: (type
+          name: (identifier))))
+    return_type: (type
+      name: (identifier))
+    body: (block
+      (let_binding
+        name: (identifier)
+        value: (integer))
+      value: (if_expression
+        condition: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        consequence: (block
+          value: (identifier))
+        alternative: (block
+          value: (identifier))))))

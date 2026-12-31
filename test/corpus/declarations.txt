@@ -1,0 +1,232 @@
+========================
+Nominal types and variant payloads
+========================
+
+pub struct Parcel { id: Nat, labels: List<String>, }
+struct Marker {}
+enum Delivery { Pending, Sent(Parcel, String,), Lost(), }
+
+---
+
+(source_file
+  (struct_declaration
+    name: (identifier)
+    (field
+      name: (identifier)
+      type: (type
+        name: (identifier)))
+    (field
+      name: (identifier)
+      type: (type
+        name: (identifier)
+        (type
+          name: (identifier)))))
+  (struct_declaration
+    name: (identifier))
+  (enum_declaration
+    name: (identifier)
+    (variant
+      name: (identifier))
+    (variant
+      name: (identifier)
+      (type
+        name: (identifier))
+      (type
+        name: (identifier)))
+    (variant
+      name: (identifier))))
+
+========================
+Function contracts and adjacent angle brackets
+========================
+
+pub fn gather(items: List<Nat>,) -> Map<String, List<Nat>>
+  requires items.size() > 0;
+  requires items != [];
+  ensures result.size() == 1;
+{
+  let map: Map<String,List<Nat,>>=emptyMap();
+  map.put("items", items,)
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters
+      (field
+        name: (identifier)
+        type: (type
+          name: (identifier)
+          (type
+            name: (identifier)))))
+    return_type: (type
+      name: (identifier)
+      (type
+        name: (identifier))
+      (type
+        name: (identifier)
+        (type
+          name: (identifier))))
+    (requires_clause
+      condition: (binary_expression
+        left: (call_expression
+          receiver: (identifier)
+          function: (identifier)
+          arguments: (arguments))
+        right: (integer)))
+    (requires_clause
+      condition: (binary_expression
+        left: (identifier)
+        right: (list_expression)))
+    (ensures_clause
+      condition: (binary_expression
+        left: (call_expression
+          receiver: (identifier)
+          function: (identifier)
+          arguments: (arguments))
+        right: (integer)))
+    body: (block
+      (let_binding
+        name: (identifier)
+        type: (type
+          name: (identifier)
+          (type
+            name: (identifier))
+          (type
+            name: (identifier)
+            (type
+              name: (identifier))))
+        value: (call_expression
+          function: (identifier)
+          arguments: (arguments)))
+      value: (call_expression
+        receiver: (identifier)
+        function: (identifier)
+        arguments: (arguments
+          (string)
+          (identifier))))))
+
+========================
+Action guards and bindings preserve order
+========================
+
+pub machine Drawer {
+  state { open: Bool = false, held: Nat = 7, }
+  action take(n: Nat) {
+    requires open;
+    let available: Nat = held;
+    requires n<=available;
+    let spare = available - n;
+    next { open: false, held: spare, }
+  }
+  terminal { held == 0 }
+  view canTake(n: Nat) -> Bool { open && held>=n }
+  pub view left() -> Nat ensures result == held; { held }
+  invariant enough { let floor = 0; held >= floor }
+}
+
+---
+
+(source_file
+  (machine_declaration
+    name: (identifier)
+    state: (state_declaration
+      (state_field
+        name: (identifier)
+        type: (type
+          name: (identifier))
+        value: (boolean))
+      (state_field
+        name: (identifier)
+        type: (type
+          name: (identifier))
+        value: (integer)))
+    (action_declaration
+      name: (identifier)
+      parameters: (parameters
+        (field
+          name: (identifier)
+          type: (type
+            name: (identifier))))
+      (requires_clause
+        condition: (identifier))
+      (let_binding
+        name: (identifier)
+        type: (type
+          name: (identifier))
+        value: (identifier))
+      (requires_clause
+        condition: (binary_expression
+          left: (identifier)
+          right: (identifier)))
+      (let_binding
+        name: (identifier)
+        value: (binary_expression
+          left: (identifier)
+          right: (identifier)))
+      updates: (next_block
+        (field_initializer
+          name: (identifier)
+          value: (boolean))
+        (field_initializer
+          name: (identifier)
+          value: (identifier))))
+    (terminal_declaration
+      body: (block
+        value: (binary_expression
+          left: (identifier)
+          right: (integer))))
+    (view_declaration
+      name: (identifier)
+      parameters: (parameters
+        (field
+          name: (identifier)
+          type: (type
+            name: (identifier))))
+      return_type: (type
+        name: (identifier))
+      body: (block
+        value: (binary_expression
+          left: (identifier)
+          right: (binary_expression
+            left: (identifier)
+            right: (identifier)))))
+    (view_declaration
+      name: (identifier)
+      parameters: (parameters)
+      return_type: (type
+        name: (identifier))
+      (ensures_clause
+        condition: (binary_expression
+          left: (identifier)
+          right: (identifier)))
+      body: (block
+        value: (identifier)))
+    (invariant_declaration
+      name: (identifier)
+      body: (block
+        (let_binding
+          name: (identifier)
+          value: (integer))
+        value: (binary_expression
+          left: (identifier)
+          right: (identifier))))))
+
+========================
+Stateless action
+========================
+
+machine Pulse { state {} action ping() { next {} } }
+
+---
+
+(source_file
+  (machine_declaration
+    name: (identifier)
+    state: (state_declaration)
+    (action_declaration
+      name: (identifier)
+      parameters: (parameters)
+      updates: (next_block))))
