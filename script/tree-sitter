@@ -21,7 +21,10 @@ if [[ ! -x "$cache/tree-sitter" ]]; then
   trap 'rm -rf "$staging"' EXIT
   curl --fail --location --silent --show-error --retry 3 --output "$staging/cli.tar.gz" \
     "https://github.com/WillBooster/tree-sitter/releases/download/v$version/tree-sitter-cli-$platform.tar.gz"
-  echo "$digest  $staging/cli.tar.gz" | shasum --algorithm 256 --check --status
+  if ! echo "$digest  $staging/cli.tar.gz" | shasum --algorithm 256 --check --status; then
+    echo "SHA-256 verification failed for tree-sitter v$version ($platform). Check the archive and the pinned digest in script/tree-sitter." >&2
+    exit 1
+  fi
   tar -xzf "$staging/cli.tar.gz" -C "$staging" tree-sitter
   mv "$staging/tree-sitter" "$cache/"
   rm -rf "$staging"
