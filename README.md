@@ -41,8 +41,15 @@ try {
 }
 ```
 
-The package includes `tree-sitter-dunlin.wasm` and [node-types.json](src/node-types.json).
-For a packaged installation, pass
+To use the grammar in another Node.js project, run `npm pack` in this checkout. The archive contains
+`tree-sitter-dunlin.wasm` and [node-types.json](src/node-types.json). In the consumer project, install
+the archive and the compatible runtime together, using the path to the archive printed by `npm pack`:
+
+```sh
+npm install ../tree-sitter-dunlin/willbooster-tree-sitter-dunlin-0.1.0.tgz @willbooster/web-tree-sitter@63.0.0
+```
+
+In the example above, pass
 `new URL(import.meta.resolve('@willbooster/tree-sitter-dunlin/tree-sitter-dunlin.wasm'))` to `Language.load`.
 
 ## Parse a file with Rust
