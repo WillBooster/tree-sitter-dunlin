@@ -2,7 +2,8 @@
 
 Parse [Dunlin](https://github.com/WillBooster/dunlin) contracts and state machines into a concrete syntax tree.
 Coding agents can inspect guards, edits to state and contract clauses, even when a nearby expression is incomplete.
-The [language guide](https://github.com/WillBooster/dunlin/blob/main/docs/language.md) defines the syntax.
+This grammar targets the [Dunlin language guide at 90bbad5](https://github.com/WillBooster/dunlin/blob/90bbad51a604e421143d548a991b8b89291b9aa2/docs/language.md),
+where each machine state field has an inline initializer such as `state { count: Nat = 0 }`.
 Use Dunlin itself for type checking and execution.
 
 The generated C parser and Wasm module target [WillBooster/tree-sitter v63.0.0](https://github.com/WillBooster/tree-sitter/releases/tag/v63.0.0)
