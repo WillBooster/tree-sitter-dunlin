@@ -1,6 +1,6 @@
 {
   "name": "@willbooster/tree-sitter-dunlin",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Tree-sitter grammar for Dunlin contracts and state machines",
   "repository": {
     "type": "git",
@@ -11,7 +11,11 @@
     "registry": "https://registry.npmjs.org/"
   },
   "license": "Apache-2.0",
-  "keywords": ["dunlin", "tree-sitter", "parsing"],
+  "keywords": [
+    "dunlin",
+    "tree-sitter",
+    "parsing"
+  ],
   "files": [
     "grammar.js",
     "tree-sitter.json",
@@ -26,6 +30,6 @@
     "verify": "npm run build && npm test && script/tree-sitter fuzz --iterations 50"
   },
   "devDependencies": {
-    "@willbooster/web-tree-sitter": "62.0.11"
+    "@willbooster/web-tree-sitter": "63.0.0"
   }
 }
