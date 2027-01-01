@@ -12,7 +12,13 @@ This grammar supports full-file parsing.
 
 ## Parse a file with Node.js
 
-In a checkout, run `npm ci --ignore-scripts`, then run this example as an ES module from the repository root.
+Install the Wasm grammar and its compatible runtime together.
+
+```sh
+npm install https://github.com/WillBooster/tree-sitter-dunlin/releases/download/v0.1.0/willbooster-tree-sitter-dunlin-0.1.0.tgz @willbooster/web-tree-sitter@63.0.0
+```
+
+Run this example as an ES module from the project root.
 It lists the fields updated by each action, preserving source order.
 
 ```js
@@ -20,7 +26,7 @@ import { Language, Parser } from '@willbooster/web-tree-sitter';
 
 await Parser.init();
 const parser = new Parser();
-parser.setLanguage(await Language.load(new URL('./tree-sitter-dunlin.wasm', import.meta.url)));
+parser.setLanguage(await Language.load(new URL(import.meta.resolve('@willbooster/tree-sitter-dunlin/tree-sitter-dunlin.wasm'))));
 const tree = parser.parse(`machine Bin {
   state { count: Nat = 0 }
   action add(n: Nat) { requires n > 0; next { count: count + n } }
@@ -42,25 +48,16 @@ try {
 }
 ```
 
-To use the grammar in another Node.js project, run `npm pack` in this checkout. The archive contains
-`tree-sitter-dunlin.wasm` and [node-types.json](src/node-types.json). In the consumer project, install
-the archive and the compatible runtime together, using the path to the archive printed by `npm pack`:
-
-```sh
-npm install ../tree-sitter-dunlin/willbooster-tree-sitter-dunlin-0.1.0.tgz @willbooster/web-tree-sitter@63.0.0
-```
-
-In the example above, pass
-`new URL(import.meta.resolve('@willbooster/tree-sitter-dunlin/tree-sitter-dunlin.wasm'))` to `Language.load`.
+The npm package also includes the [node types](src/node-types.json).
 
 ## Parse a file with Rust
 
-With this checkout next to a Cargo project, add these dependencies to the project:
+Add these dependencies to your Cargo project.
 
 ```toml
 [dependencies]
 tree-sitter = { package = "willbooster-tree-sitter", version = "=63.0.0" }
-tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", path = "../tree-sitter-dunlin" }
+tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", git = "https://github.com/WillBooster/tree-sitter-dunlin", tag = "v0.1.0" }
 ```
 
 ```rust

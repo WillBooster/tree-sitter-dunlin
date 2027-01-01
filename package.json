@@ -2,7 +2,14 @@
   "name": "@willbooster/tree-sitter-dunlin",
   "version": "0.1.0",
   "description": "Tree-sitter grammar for Dunlin contracts and state machines",
-  "repository": "github:WillBooster/tree-sitter-dunlin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WillBooster/tree-sitter-dunlin.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "license": "Apache-2.0",
   "keywords": ["dunlin", "tree-sitter", "parsing"],
   "files": [
