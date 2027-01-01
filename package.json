@@ -1,6 +1,6 @@
 {
   "name": "@willbooster/tree-sitter-dunlin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tree-sitter grammar for Dunlin contracts and state machines",
   "repository": {
     "type": "git",
@@ -26,6 +26,6 @@
     "verify": "npm run build && npm test && script/tree-sitter fuzz --iterations 50"
   },
   "devDependencies": {
-    "@willbooster/web-tree-sitter": "63.0.0"
+    "@willbooster/web-tree-sitter": "62.0.11"
   }
 }

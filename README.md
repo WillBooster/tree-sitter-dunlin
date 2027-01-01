@@ -2,12 +2,12 @@
 
 Parse [Dunlin](https://github.com/WillBooster/dunlin) contracts and state machines into a concrete syntax tree.
 Coding agents can inspect guards, edits to state and contract clauses, even when a nearby expression is incomplete.
-This grammar targets the [Dunlin language guide at 90bbad5](https://github.com/WillBooster/dunlin/blob/90bbad51a604e421143d548a991b8b89291b9aa2/docs/language.md),
+This grammar targets the [Dunlin language guide at a4d8db4](https://github.com/WillBooster/dunlin/blob/a4d8db4c14e0d74cdf07922cf7d6f3e45b0ef4cc/docs/language.md),
 where each machine state field has an inline initializer such as `state { count: Nat = 0 }`.
 Use Dunlin itself for type checking and execution.
 
-The generated C parser and Wasm module target [WillBooster/tree-sitter v63.0.0](https://github.com/WillBooster/tree-sitter/releases/tag/v63.0.0)
-with ABI `0x57420019`. Upstream Tree-sitter runtimes use a different ABI.
+The generated C parser and Wasm module use ABI `0x57420018`, which the [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter/releases)
+runtimes v62.0.11 and v63.0.0 both load. Upstream Tree-sitter runtimes use a different ABI.
 This grammar supports full-file parsing.
 
 ## Parse a file with Node.js
@@ -15,7 +15,7 @@ This grammar supports full-file parsing.
 Install the Wasm grammar and its compatible runtime together.
 
 ```sh
-npm install https://github.com/WillBooster/tree-sitter-dunlin/releases/download/v0.1.0/willbooster-tree-sitter-dunlin-0.1.0.tgz @willbooster/web-tree-sitter@63.0.0
+npm install https://github.com/WillBooster/tree-sitter-dunlin/releases/download/v0.1.1/willbooster-tree-sitter-dunlin-0.1.1.tgz @willbooster/web-tree-sitter@63.0.0
 ```
 
 Run this example as an ES module from the project root.
@@ -57,7 +57,7 @@ Add these dependencies to your Cargo project.
 ```toml
 [dependencies]
 tree-sitter = { package = "willbooster-tree-sitter", version = "=63.0.0" }
-tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", git = "https://github.com/WillBooster/tree-sitter-dunlin", tag = "v0.1.0" }
+tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", version = "=0.1.1" }
 ```
 
 ```rust
