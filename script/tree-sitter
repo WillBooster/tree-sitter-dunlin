@@ -9,10 +9,10 @@ export TREE_SITTER_LIBDIR="$PWD/.tmp/lib"
 if [[ ! -x "$cache/tree-sitter" ]]; then
   platform=$(node -p '(process.platform === "darwin" ? "macos" : process.platform) + "-" + process.arch')
   case "$platform" in
-    linux-arm64) digest=4bc23706a9c2d24a2fb6b92ff0d2d6be50126764229e8b978e9e9b7098d34d4c ;;
-    linux-x64) digest=6e3fff136cc0c4df1ffccf1c72501d403ebe2455db543dc11c2a49c78ed32508 ;;
-    macos-arm64) digest=6f55a4928c5703f50eb131c6d250a4127d0e606317ab91ba1dfd48767f8ae00d ;;
-    macos-x64) digest=c419ebb95d75f5b9c9470d39d8ebdeaae6f417c712063253e4746d7f96fb1870 ;;
+    linux-arm64) digest=c19d8a19cd43a42f7bb94ef47b6cd2fcc0659f33102843de4f86ae12f73740f5 ;;
+    linux-x64) digest=358e8864d389af3e389df1610f5533b3ae358575d215a3952751b77f35fbb9a0 ;;
+    macos-arm64) digest=fd38cab9df017f6061ceaedc4ab0e6aaf9b68b51aa8bf4106e3bfde8c11ac96f ;;
+    macos-x64) digest=022fccb657d958ce8fafba599fb39e1f35e735d57227ed65900e0573836395d6 ;;
     *) echo "Unsupported platform: $platform" >&2; exit 1 ;;
   esac
 

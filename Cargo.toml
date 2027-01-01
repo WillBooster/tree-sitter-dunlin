@@ -1,6 +1,6 @@
 [package]
 name = "willbooster-tree-sitter-dunlin"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 description = "Tree-sitter grammar for Dunlin contracts and state machines"
 license = "Apache-2.0"
@@ -29,4 +29,4 @@ tree-sitter-language = "0.1.9"
 cc = "1.2"
 
 [dev-dependencies]
-tree-sitter = { package = "willbooster-tree-sitter", version = "=62.0.11" }
+tree-sitter = { package = "willbooster-tree-sitter", version = "=63.0.0" }

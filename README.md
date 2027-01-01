@@ -6,8 +6,8 @@ This grammar targets the [Dunlin language guide at a4d8db4](https://github.com/W
 where each machine state field has an inline initializer such as `state { count: Nat = 0 }`.
 Use Dunlin itself for type checking and execution.
 
-The generated C parser and Wasm module use ABI `0x57420018`, which the [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter/releases)
-runtimes v62.0.11 and v63.0.0 both load. Upstream Tree-sitter runtimes use a different ABI.
+The generated C parser and Wasm module use ABI `0x57420019`, which the [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter/releases)
+runtimes support starting with v63.0.0. Upstream Tree-sitter runtimes use a different ABI.
 This grammar supports full-file parsing.
 
 ## Parse a file with Node.js
@@ -15,7 +15,7 @@ This grammar supports full-file parsing.
 Install the Wasm grammar and its compatible runtime together.
 
 ```sh
-npm install https://github.com/WillBooster/tree-sitter-dunlin/releases/download/v0.1.1/willbooster-tree-sitter-dunlin-0.1.1.tgz @willbooster/web-tree-sitter@63.0.0
+npm install https://github.com/WillBooster/tree-sitter-dunlin/releases/download/v0.2.0/willbooster-tree-sitter-dunlin-0.2.0.tgz @willbooster/web-tree-sitter@63.0.0
 ```
 
 Run this example as an ES module from the project root.
@@ -57,7 +57,7 @@ Add these dependencies to your Cargo project.
 ```toml
 [dependencies]
 tree-sitter = { package = "willbooster-tree-sitter", version = "=63.0.0" }
-tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", version = "=0.1.1" }
+tree-sitter-dunlin = { package = "willbooster-tree-sitter-dunlin", version = "=0.2.0" }
 ```
 
 ```rust
